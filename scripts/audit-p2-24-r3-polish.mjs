@@ -82,16 +82,19 @@ console.log('\n[G-8] Windows 11 Mica 材质');
 }
 
 /* ---------------- G-10：内置 Profile 只读 ---------------- */
-console.log('\n[G-10] 内置 Profile 只读');
+// 2026-12-08 更新：V3 裁决「旧 Profile 模型 UI 无入口」，渲染层残件
+// （ProfileMenu / ProfileManagerModal / components/TitleBar）已删除。
+// G-10 的有效防线收敛到**主进程兜底**两条 + 残件不再回潮两条。
+console.log('\n[G-10] 内置 Profile 只读（主进程兜底）');
 {
   const cfg = read('src/main/config.ts');
-  const modal = read('src/renderer/components/ProfileManagerModal.tsx');
+  const ipc = read('src/main/ipc.ts');
   ok('主进程 updateProfile 拦内置', /updateProfile[\s\S]{0,300}builtin[\s\S]{0,200}return clone\(\)/.test(cfg));
   ok('主进程 removeProfile 拦内置', /removeProfile[\s\S]{0,200}builtin[\s\S]{0,120}return clone\(\)/.test(cfg));
-  ok('渲染层重命名按钮对 builtin 禁用', /disabled=\{p\.builtin\}/.test(modal));
-  ok('渲染层删除按钮对 builtin 禁用', /disabled=\{p\.builtin \|\| profiles\.length <= 1\}/.test(modal));
-  ok('复制按钮仍可用（可复制为自定义）', /onDuplicate\(p\.key\)/.test(modal));
-  ok('有 title 说明为什么禁用', /内置预设不可重命名/.test(modal) && /内置预设不可删除/.test(modal));
+  ok('profile:* IPC 通道已移除（残件不回潮）', !/ipcMain\.handle\('profile:/.test(ipc));
+  ok('渲染层无 Profile 残件文件',
+    !fs.existsSync(path.join(ROOT, 'src/renderer/components/ProfileMenu.tsx')) &&
+    !fs.existsSync(path.join(ROOT, 'src/renderer/components/ProfileManagerModal.tsx')));
 }
 
 /* ---------------- G-11：日志区三列 Grid ---------------- */

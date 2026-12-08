@@ -106,7 +106,7 @@
 | 「添加 SSH」表单弹窗（`remote`） | 点文本按钮 | 同上 |
 | 「重新打开引导」弹窗（`settings`→引导 tab） | 点面板里的「重新打开」 | 同上；**跳过关闭断言**（见下） |
 | 「新建 Bot」整页配置 | 点 PageHead 按钮 | 不是弹窗是整页 —— 断言页面可达 + 页内按钮不越界（该页不在 NAV 路由，第一轮扫不到） |
-| `.fab` / `.drawer` / Profile 弹出菜单 | — | **条件断言**：出现就量；没出现记说明（fab 是预留样式无引用；ProfileMenu 属未接线组件；drawer 依赖已有 Bot 档案） |
+| `.drawer` / 标题栏菜单 | — | **条件断言**：抽屉出现就量（依赖已有 Bot 档案）；标题栏 `☰` 弹的是系统原生菜单，不在 DOM、坐标不可量 |
 
 每个用例在 **760 与 1024** 两档下执行，新增 **22 项断言**（总计 **94 PASS / 0 FAIL**）。
 
@@ -169,8 +169,12 @@
 ## 五、遗留与边界
 
 - ~~弹窗 / 抽屉 / FAB 未逐个开合量坐标~~ → **已补齐**（见三 §1.5）。
-  附带发现：`.fab` 是无引用的预留样式；`components/TitleBar.tsx` + `ProfileMenu`
-  是未接线组件（实挂 TitleBar 在 ui.tsx）—— 两者要不要接线/删除，待裁决。
+  附带发现的预留项**已处置**（2026-12-08）：`.fab` 样式删除；
+  `components/TitleBar.tsx` + `ProfileMenu` + `ProfileManagerModal` 及 `profile:*` IPC 通道删除
+  （V3 裁决本就不给旧 Profile 模型 UI 入口）。G-7 应用菜单按钮（`☰`）接进了实挂的
+  `ui.tsx` TitleBar —— 它此前也只在死组件里存在过。同类死组件还有 9 个
+  （Modal/AccountPicker/Settings/InstanceForm/ConfirmDialog/ActionBar/ConfigSummary/FooterBar/
+  InstanceList/StatusCluster），待单独清理。
 - `capture`（截图框选）与 `terminal` 的内嵌 WebView 内部布局不在本次范围。
 - 最小窗口宽仍是 760px。本次没有下调 —— 下调到 680px 会让侧栏+内容区更挤，
   与其放宽窗口下限，不如先保证现有下限下每一档都正确。

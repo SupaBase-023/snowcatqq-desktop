@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type {
-  ActionName, AppConfig, ConfigBundle, Instance, Profile, RemoteInput, RemoteWatchInstallInput,
+  ActionName, AppConfig, ConfigBundle, Instance, RemoteInput, RemoteWatchInstallInput,
   TaskKind, TaskStatus, WebUIInfo
 } from '../shared/types';
 import {
@@ -22,7 +22,6 @@ import {
 import {
   getBundle, saveSettings, configFilePath,
   addInstance, updateInstance, removeInstance, setActiveInstance,
-  addProfile, updateProfile, removeProfile, duplicateProfile, switchProfile,
   getActiveBotId, setActiveBotId
 } from './config';
 import { logError, logInfo, logStore, logWarn } from './log-tail';
@@ -192,17 +191,7 @@ export function registerIpc(): void {
     return true;
   });
 
-  ipcMain.handle('profile:add', (_e, input: { name: string; description?: string; instanceIds?: string[] }) =>
-    changed(addProfile(input)));
-  ipcMain.handle('profile:update', (_e, key: string, patch: Partial<Profile>) =>
-    changed(updateProfile(key, patch)));
-  ipcMain.handle('profile:remove', (_e, key: string) => changed(removeProfile(key)));
-  ipcMain.handle('profile:duplicate', (_e, key: string) => changed(duplicateProfile(key)));
-  ipcMain.handle('profile:switch', (_e, key: string) => {
-    const next = switchProfile(key);
-    webui.leaveWebUI();
-    return changed(next);
-  });
+  /* 旧 Profile CRUD 通道已删（V3 裁决：UI 无入口，config.json 仅留档）。 */
 
   /* ------------------------------- 发现 ------------------------------- */
   ipcMain.handle('discovery:start', () => startDiscovery());

@@ -16,11 +16,6 @@ const api: ShellApi = {
   addInstance: (input) => invoke('instance:add', input),
   updateInstance: (id, patch) => invoke('instance:update', id, patch),
   removeInstance: (id) => invoke('instance:remove', id),
-  addProfile: (input) => invoke('profile:add', input),
-  updateProfile: (key, patch) => invoke('profile:update', key, patch),
-  removeProfile: (key) => invoke('profile:remove', key),
-  duplicateProfile: (key) => invoke('profile:duplicate', key),
-  switchProfile: (key) => invoke('profile:switch', key),
   setActiveInstance: (id) => invoke('instance:activate', id),
 
   startDiscovery: () => invoke('discovery:start'),

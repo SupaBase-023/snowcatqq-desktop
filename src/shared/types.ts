@@ -511,11 +511,6 @@ export interface ShellApi {
   addInstance(input: Partial<Instance> & { name: string; launchType: LaunchType }): Promise<ConfigBundle>;
   updateInstance(id: string, patch: Partial<Instance>): Promise<ConfigBundle>;
   removeInstance(id: string): Promise<ConfigBundle>;
-  addProfile(input: { name: string; description?: string; instanceIds?: string[]; botIds?: string[] }): Promise<ConfigBundle>;
-  updateProfile(key: string, patch: Partial<Profile>): Promise<ConfigBundle>;
-  removeProfile(key: string): Promise<ConfigBundle>;
-  duplicateProfile(key: string): Promise<ConfigBundle>;
-  switchProfile(key: string): Promise<ConfigBundle>;
   setActiveInstance(id: string): Promise<void>;
 
   // 自动发现

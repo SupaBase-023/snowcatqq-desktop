@@ -145,17 +145,19 @@ console.log('\n[4] 安装与弹出');
 }
 
 /* ---------------- 5. 标题栏入口 ---------------- */
+// 2026-11-24 修正：原来读的是 components/TitleBar.tsx —— 那是**未接线**的残件，
+// 断言全在钉幻影。现在核对**实挂**的 ui.tsx TitleBar（残件已于 2026-12-08 删除）。
 console.log('\n[5] 标题栏入口');
 {
-  const tb = read('src/renderer/components/TitleBar.tsx');
+  const tb = read('src/renderer/ui.tsx');
   ok('标题栏有菜单按钮', /title-menu/.test(tb));
   ok('有 aria-label', /aria-label="应用菜单"/.test(tb));
   ok('有 title 提示', /title="应用菜单/.test(tb));
-  ok('点击调用 menuPopup', /shellApi\.menuPopup\(\)/.test(tb));
-  // JSX 片段里比较顺序（HexMark 在文件里还有函数定义，会干扰 indexOf）
+  ok('点击调用 menuPopup', /\.menuPopup\(\)/.test(tb));
+  // JSX 片段里比较顺序：菜单按钮必须在最左（先于侧栏切换按钮）
   const jsx = tb.slice(tb.indexOf('<header className="titlebar">'));
-  ok('菜单按钮在 HexMark 之前（最左，符合菜单惯例）',
-    jsx.indexOf('title-menu') >= 0 && jsx.indexOf('title-menu') < jsx.indexOf('<HexMark'));
+  ok('菜单按钮在最左（先于侧栏切换，符合菜单惯例）',
+    jsx.indexOf('title-menu') >= 0 && jsx.indexOf('title-menu') < jsx.indexOf('titlebar-sidebar-btn'));
 }
 
 /* ---------------- 6. 品牌名残留（R0 遗漏，支柱 1 应有之义） ---------------- */

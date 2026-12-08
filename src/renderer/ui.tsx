@@ -68,6 +68,19 @@ export function TitleBar({ onSettings, unread = 0, sidebarCollapsed = false, onT
   return (
     <header className="titlebar">
       {/*
+        G-7：无边框窗口没有菜单条，这个按钮在光标处弹出**真正的原生菜单**
+        （系统渲染、键盘可导航）。此前它只存在于未接线的 components/TitleBar.tsx，
+        真窗口反而没有入口 —— 现已接进实挂标题栏。
+      */}
+      <button
+        className="winbtn title-menu"
+        aria-label="应用菜单"
+        title="应用菜单（编辑 / 视图 / 窗口 / 帮助）"
+        onClick={() => void api.menuPopup()}
+      >
+        <span className="title-menu-glyph" aria-hidden="true">☰</span>
+      </button>
+      {/*
         侧栏切换按钮：放在标题栏最左侧，**永远可见**。
         侧栏收起后，侧栏内部那个按钮虽然也保留，但顶栏这个是绝对不会被藏掉的入口。
       */}

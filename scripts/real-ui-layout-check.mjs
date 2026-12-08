@@ -229,7 +229,7 @@ const OVERLAY_MEASURE = `(() => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   // 类选择器在前，保证同元素被标记成更具体的类名（dedupe 按首次命中计）
-  const SELS = ['.tool-menu-pop', '.profile-popover', '.drawer', '.modal', '.fab', '[role="menu"]', '[role="dialog"]'];
+  const SELS = ['.tool-menu-pop', '.drawer', '.modal', '[role="menu"]', '[role="dialog"]'];
   const hasScrollableAncestor = (el, stop) => {
     for (let p = el.parentElement; p && p !== stop; p = p.parentElement) {
       const cs = getComputedStyle(p);
@@ -468,12 +468,12 @@ async function main() {
       before.collapsed === true && afterKb.collapsed === false,
       `按前 collapsed=${before.collapsed} → 按后 collapsed=${afterKb.collapsed}`);
 
-    /* ---------------- 4. 弹窗 / 弹出菜单 / 浮动按钮组逐个打开量坐标 ---------------- */
-    console.log('\n[4] 弹窗 / 弹出菜单 / 浮动按钮组');
+    /* ---------------- 4. 弹窗 / 弹出菜单逐个打开量坐标 ---------------- */
+    console.log('\n[4] 弹窗 / 弹出菜单');
     // 只挑「点开是安全的」触发器 —— 会触发安装/删除/发消息的一律不进这份清单。
     // 已核实的实挂情况（探针 scripts/probe-overlay-dom.mjs）：
-    //  - .fab：styles.css 有定义、TSX 无引用 → 条件断言（出现就量，没出现记说明）
-    //  - ProfileMenu：components/TitleBar.tsx 是未接线组件 → 条件断言
+    //  - .fab / ProfileMenu：2026-12-08 已删除（未接线预留 → 删净），不再是断言对象
+    //  - 标题栏菜单按钮弹的是**系统原生菜单**（不在 DOM 里），坐标不可量
     //  - Drawer（实例详情）：依赖已有 Bot 数据 → 条件断言
     const OVERLAY_CASES = [
       {
@@ -605,12 +605,10 @@ async function main() {
         ok(`@${w}px ${c.name} 关闭后弹层消失`, gone,
           `关闭后仍可见：${after.overlays.map((o) => o.sel).join(', ') || '无'}`);
       }
-      // 条件弹层：出现了就必须在视口内，没出现记说明（不是 FAIL —— 是未接线的预留）
+      // 条件弹层：出现了就必须在视口内，没出现记说明（数据依赖，不是 FAIL）
       const cond = JSON.parse(await cdp.eval(OVERLAY_MEASURE));
       for (const c of [
-        { sel: '.fab', label: '浮动按钮组（fab）', note: 'styles.css 有定义、TSX 无引用，属预留样式' },
-        { sel: '.drawer', label: '实例详情抽屉（drawer）', note: '依赖已有 Bot 档案，空列表下无法打开' },
-        { sel: '.profile-popover', label: 'Profile 弹出菜单', note: 'components/TitleBar.tsx 与 ProfileMenu 为未接线组件，实挂 TitleBar（ui.tsx）无此入口' }
+        { sel: '.drawer', label: '实例详情抽屉（drawer）', note: '依赖已有 Bot 档案，空列表下无法打开' }
       ]) {
         const it = cond.overlays.find((o) => o.sel === c.sel);
         if (it) {

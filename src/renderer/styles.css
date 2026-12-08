@@ -208,6 +208,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .titlebar-sidebar-btn:hover { color: var(--text); }
 
+/* 原生菜单入口（G-7 接线到实挂标题栏） */
+.title-menu .title-menu-glyph { font-size: 12px; line-height: 1; }
+.title-menu:hover .title-menu-glyph { color: var(--text); }
+
 
 /* 侧栏：全局唯一的 N 品牌标记 */
 .sidebar {
@@ -565,8 +569,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .icon-action:hover { border-color: var(--accent-line); background: var(--accent-dim); color: var(--accent); transform: translateY(-1px); }
 .icon-action:disabled { opacity: .4; cursor: not-allowed; transform: none; }
-.fab { position: fixed; right: 26px; bottom: 24px; display: flex; gap: 8px; z-index: 20; }
-.fab .btn { box-shadow: var(--shadow-lg); }
+
 
 /* ============================ 抽屉 / 弹窗 ================================ */
 .scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(5px); z-index: 40; animation: fadeIn .2s ease; }
@@ -791,9 +794,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .kv { grid-template-columns: 1fr; gap: 4px 12px; }
   .kv dd { margin-bottom: 8px; }
   .signal-grid { grid-template-columns: 1fr; }
-
-  /* 浮动按钮组贴着屏幕右下角，窄屏下往里收一点，别压住内容 */
-  .fab { right: 14px; bottom: 14px; }
 }
 
 /* 无障碍：尊重减少动效偏好 */
