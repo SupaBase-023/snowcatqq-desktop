@@ -164,10 +164,14 @@ console.log('\n[5] 标题栏入口');
 console.log('\n[6] 用户可见品牌名（支柱 1）');
 {
   const comp = read('src/renderer/pages/Components.tsx');
-  const setModal = read('src/renderer/components/SettingsModal.tsx');
+  const settings = read('src/renderer/pages/Settings.tsx');
+  const terminal = read('src/renderer/pages/TerminalPage.tsx');
   const capture = read('src/renderer/pages/CapturePage.tsx');
   ok('组件页不再写「NapCat Base」', !/>NapCat Base</.test(comp));
-  ok('设置页不再写「NapCat Base · 通用控制底座」', !/NapCat Base · 通用控制底座/.test(setModal));
+  // 2026-12-08 修正：原来读的是未接线的 components/SettingsModal.tsx（幻影），
+  // 真正的品牌残留在实挂的 Settings.tsx / TerminalPage.tsx —— 现改钉活文件。
+  ok('设置页不再写可见品牌名「NapCat Base」', !/NapCat Base/.test(settings));
+  ok('终端横幅不再写可见品牌名「NapCat Base」', !/NapCat Base/.test(terminal));
   ok('截图路径说明用的是新目录', !capture.includes('%APPDATA%\\napcat-base\\screenshots'));
   ok('截图路径说明提到 snowcatqq-desktop', capture.includes('snowcatqq-desktop'));
 

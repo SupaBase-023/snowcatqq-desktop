@@ -238,7 +238,7 @@ export function SettingsPage({ cfg, info, status, logs, activeTab, onTab, onSave
 
       {activeTab === '窗口' ? (
         <Group title="启动与窗口" desc="开机自启写入当前用户注册表 Run 项">
-          <Row name="开机自启" hint="登录 Windows 后自动启动 NapCat Base">
+          <Row name="开机自启" hint="登录 Windows 后自动启动 SnowCatQQ Desktop">
             <Switch on={Boolean(settings?.autoStart)} label="开机自启"
               onChange={(v) => { void window.shellApi.setAutoStart(v).then(() => save({ autoStart: v })); }} />
           </Row>

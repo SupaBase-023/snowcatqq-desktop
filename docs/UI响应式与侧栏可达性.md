@@ -172,9 +172,13 @@
   附带发现的预留项**已处置**（2026-12-08）：`.fab` 样式删除；
   `components/TitleBar.tsx` + `ProfileMenu` + `ProfileManagerModal` 及 `profile:*` IPC 通道删除
   （V3 裁决本就不给旧 Profile 模型 UI 入口）。G-7 应用菜单按钮（`☰`）接进了实挂的
-  `ui.tsx` TitleBar —— 它此前也只在死组件里存在过。同类死组件还有 9 个
-  （Modal/AccountPicker/Settings/InstanceForm/ConfirmDialog/ActionBar/ConfigSummary/FooterBar/
-  InstanceList/StatusCluster），待单独清理。
+  `ui.tsx` TitleBar —— 它此前也只在死组件里存在过。
+- **同法清扫（2026-12-08 续）**：又删掉 9 个未接线的 v2 前脚手架死组件
+  （`Modal` / `AccountPickerModal` / `SettingsModal` / `InstanceFormModal` / `ConfirmDialog` /
+  `ActionBar` / `ConfigSummary` / `FooterBar` / `InstanceList` / `StatusCluster` 及孤儿 `status-util`）。
+  核实：它们纯 props、不碰 IPC/invoke，且引用的类名在当前 `styles.css` 一个都不存在
+  ——从没被样式化过，删除**不产生孤儿 CSS**。顺带把审计此前钉幻影处改钉活文件，
+  并修正实挂 `Settings.tsx` / `TerminalPage.tsx` 里两处真实品牌残留（「NapCat Base」）。
 - `capture`（截图框选）与 `terminal` 的内嵌 WebView 内部布局不在本次范围。
 - 最小窗口宽仍是 760px。本次没有下调 —— 下调到 680px 会让侧栏+内容区更挤，
   与其放宽窗口下限，不如先保证现有下限下每一档都正确。

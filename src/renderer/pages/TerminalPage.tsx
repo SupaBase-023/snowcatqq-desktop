@@ -68,7 +68,7 @@ export function TerminalPage({ onToast }: Props): JSX.Element {
     const tab: Tab = { session, term, fit, dispose };
     setTabs((prev) => [...prev, tab]);
     setActiveId(session.id);
-    term.writeln(`\x1b[1;35mNapCat Base 终端\x1b[0m · ${session.title}（cwd: ${session.cwd}）`);
+    term.writeln(`\x1b[1;35mSnowCatQQ Desktop 终端\x1b[0m · ${session.title}（cwd: ${session.cwd}）`);
     term.writeln('');
     return tab;
   }, [api]);
