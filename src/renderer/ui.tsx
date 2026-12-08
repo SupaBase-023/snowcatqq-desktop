@@ -145,7 +145,7 @@ export function PageHead({ eyebrow, title, desc, actions }: {
 }
 
 export function Chip({ kind = 'plain', children }: {
-  kind?: 'plain' | 'accent' | 'ok' | 'warn' | 'danger' | 'info'; children: ReactNode;
+  kind?: 'plain' | 'ok' | 'warn' | 'danger' | 'info'; children: ReactNode;
 }): JSX.Element {
   return <span className={`chip${kind === 'plain' ? '' : ` chip-${kind}`}`}>{children}</span>;
 }

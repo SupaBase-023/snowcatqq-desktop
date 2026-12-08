@@ -178,7 +178,15 @@
   `ActionBar` / `ConfigSummary` / `FooterBar` / `InstanceList` / `StatusCluster` 及孤儿 `status-util`）。
   核实：它们纯 props、不碰 IPC/invoke，且引用的类名在当前 `styles.css` 一个都不存在
   ——从没被样式化过，删除**不产生孤儿 CSS**。顺带把审计此前钉幻影处改钉活文件，
-  并修正实挂 `Settings.tsx` / `TerminalPage.tsx` 里两处真实品牌残留（「NapCat Base」）。
+   并修正实挂 `Settings.tsx` / `TerminalPage.tsx` 里两处真实品牌残留（「NapCat Base」）。
+- **死 CSS 清扫（2026-12-08 续）**：清掉 `styles.css` 里一批无引用的遗留规则 ——
+   `.muted`、`.bot-state`、`.ep-group`/`.ep-card`、`.signal`/`.signal-grid`/`.signal-label`/`.signal-value`
+   （含窄屏 media 覆写）、`.config-head-divider`、`.config-ep-summary`、`.chip-accent`。
+   **关键教训**：字面匹配的 CSS reaper 不可靠 —— `Chip` 用 `` chip-${kind} `` 运行时拼类名，
+   `chip-danger`/`chip-info` 虽无字面量但经 `<Chip kind="danger">` 实挂使用，**必须保留**；
+   反之 `accent` 无任何调用点传入，连同 `Chip` 联合类型一并移除。删除后 build / tsc /
+   真机布局审计（90 PASS）/ 全量（592 PASS）全绿，证明均为死码。
+
 - `capture`（截图框选）与 `terminal` 的内嵌 WebView 内部布局不在本次范围。
 - 最小窗口宽仍是 760px。本次没有下调 —— 下调到 680px 会让侧栏+内容区更挤，
   与其放宽窗口下限，不如先保证现有下限下每一档都正确。
